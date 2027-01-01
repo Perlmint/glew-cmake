@@ -20,7 +20,7 @@ jobs:
     container: ubuntu:latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
       
     - name: Install dependencies
       run: apt update && DEBIAN_FRONTEND=noninteractive apt install -y cmake gcc g++ libglu1-mesa-dev pkg-config libx11-dev libxext-dev
@@ -97,10 +97,10 @@ jobs:
     container: ubuntu:latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
 
     - name: Restore cached cmake
-      uses: actions/cache/restore@v4
+      uses: actions/cache/restore@v6
       with:
         path: /opt/cmake
         key: cmake-${{ matrix.cmake }}
@@ -164,7 +164,7 @@ jobs:
         make -j $(nproc) install
 
     - name: Save cmake
-      uses: actions/cache/save@v4
+      uses: actions/cache/save@v6
       with:
         path: /opt/cmake
         key: cmake-${{ matrix.cmake }}
@@ -186,7 +186,7 @@ jobs:
     container: ubuntu:latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
 
     - name: Install dependencies
       run: apt update && apt install -y cmake g++-mingw-w64-x86-64 make libgl1-mesa-dev libx11-dev libxext-dev
@@ -204,7 +204,7 @@ jobs:
     runs-on: macos-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
 
     - name: Configure CMake
       shell: bash
@@ -218,7 +218,7 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
 
     - name: Configure CMake
       shell: bash
